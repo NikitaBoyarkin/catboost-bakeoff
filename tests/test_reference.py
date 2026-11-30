@@ -29,6 +29,11 @@ ON_REFERENCE = (platform.system(), platform.machine()) == REFERENCE_PLATFORM
 #: Exact on the machine that produced the pin, a drift bound everywhere else.
 TOL = 1e-9 if ON_REFERENCE else 1e-2
 
+#: Top-decile statistics reorder with tiny score changes, so they get a wider
+#: bound off-platform. 0.05 still catches a collapsed model: a random ranking
+#: would sit ~0.10 below the pinned uplift@10%.
+TOL_DECILE = 1e-9 if ON_REFERENCE else 0.05
+
 
 @pytest.fixture(scope="module")
 def live() -> dict:
@@ -40,6 +45,12 @@ def live() -> dict:
 def _check(live: float, pinned: float, label: str) -> None:
     assert live == pytest.approx(pinned, abs=TOL), (
         f"{label}: live {live} != pinned {pinned} (tolerance {TOL})"
+    )
+
+
+def _check_decile(live: float, pinned: float, label: str) -> None:
+    assert live == pytest.approx(pinned, abs=TOL_DECILE), (
+        f"{label}: live {live} != pinned {pinned} (decile tolerance {TOL_DECILE})"
     )
 
 
@@ -62,7 +73,7 @@ def test_uplift_leg_matches_reference(live: dict, reference: dict) -> None:
     _check(uplift["aov"], pinned["aov"], "AOV")
     for model in ("catboost_t", "catboost_s", "lightgbm_t"):
         _check(uplift["models"][model]["qini"], pinned["models"][model]["qini"], f"{model} qini")
-        _check(
+        _check_decile(
             uplift["models"][model]["uplift_at_10"],
             pinned["models"][model]["uplift_at_10"],
             f"{model} uplift@10%",
@@ -78,7 +89,7 @@ def test_churn_leg_matches_reference(live: dict, reference: dict) -> None:
         _check(
             churn["models"][model]["roc_auc"], pinned["models"][model]["roc_auc"], f"{model} auc"
         )
-        _check(
+        _check_decile(
             churn["models"][model]["recall_at_decile"],
             pinned["models"][model]["recall_at_decile"],
             f"{model} recall@10%",
@@ -91,7 +102,7 @@ def test_fittrek_leg_matches_reference(live: dict, reference: dict) -> None:
 
     _check(fittrek["metrics"]["roc_auc"], pinned["metrics"]["roc_auc"], "fittrek AUC")
     _check(fittrek["metrics"]["pr_auc"], pinned["metrics"]["pr_auc"], "fittrek PR-AUC")
-    _check(
+    _check_decile(
         fittrek["metrics"]["recall_at_decile"],
         pinned["metrics"]["recall_at_decile"],
         "fittrek recall@10%",
