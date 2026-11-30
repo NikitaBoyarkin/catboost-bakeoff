@@ -14,6 +14,8 @@
 ╚════════════════════════════════════════════════════════════╝
 ```
 
+**Repository:** [github.com/NikitaBoyarkin/catboost-bakeoff](https://github.com/NikitaBoyarkin/catboost-bakeoff)
+
 ## Situation
 
 Тезис «CatBoost лучше на категориальных признаках» повторяют на собеседованиях
