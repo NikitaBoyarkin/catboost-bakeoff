@@ -1,0 +1,37 @@
+[project]
+name = "catboost-bakeoff"
+version = "0.1.0"
+description = "CatBoost vs LightGBM on product-analytics data: native categorical handling, uplift targeting (Qini, uplift@k, money), churn with SHAP + monotone constraints, and trial-to-paid conversion on an existing project dataset."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "catboost>=1.2.10",
+    "lightgbm>=4.7",
+    "scikit-uplift>=0.5.1",
+    "shap>=0.54",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.15"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "slow: end-to-end pipeline run (kept in the default suite: it pins the reference)",
+]

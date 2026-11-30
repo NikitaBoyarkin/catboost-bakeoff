@@ -1,0 +1,34 @@
+{
+  "source": "fit-trek (portfolio project)",
+  "upstream_path": "~/Desktop/00 ide/00 portfolio/00 portfolio - claude/fit-trek",
+  "upstream_commit": "43a0ecbb27514c7e3d66c9a0ac87871d065d5f18",
+  "upstream_path_tracked": false,
+  "input_sha256_16": {
+    "users.csv": "7a0843961e574427",
+    "events.csv": "acec7b3ff3d24b50",
+    "sessions.csv": "78a2206eff9c5f14"
+  },
+  "built_on": "2026-11-30",
+  "feature_window": "strictly before the trial start; sessions on the trial day excluded",
+  "rows": 999,
+  "positives": 190,
+  "positive_rate": 0.1902,
+  "features": [
+    "channel",
+    "platform",
+    "age_group",
+    "region",
+    "days_to_trial",
+    "sessions_before",
+    "sessions_per_day",
+    "dur_mean",
+    "screens_mean",
+    "days_since_last"
+  ],
+  "categorical": [
+    "channel",
+    "platform",
+    "age_group",
+    "region"
+  ]
+}
